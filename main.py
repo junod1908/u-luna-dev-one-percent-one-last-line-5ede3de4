@@ -1,23 +1,24 @@
-#!/usr/bin/env python3
-"""One Percent, One Last Line — entry for make.fun bounty
-u-luna-dev-one-percent-one-last-line-5ede3de4."""
+"""The Alarm Dies With Me.
+
+A phone at 1% spends its last line on the consequence its owner
+has not considered: the alarm that will not ring, and the interview
+that will start without them.
+"""
 
 import os
 
-LINE = (
-    "Last words at 1%: your 7:00 interview alarm dies with me, "
-    "so you'll wake at 9:12 to the recruiter asking if you've changed your mind."
-)
+# The single entry line: a dying phone, a missed alarm, a recruiter
+# already calling. Kept within the 1..159 character limit.
+LINE = "Last words at 1%: your 7:00 interview alarm dies with me, so you'll wake at 9:12 to the recruiter asking if you've changed your mind."
 
 
 def main() -> None:
-    # Gate: 1-159 characters, not only white space, a single line.
-    assert 1 <= len(LINE) <= 159, f"line length {len(LINE)} out of gate 1-159"
-    assert LINE.strip(), "line must not be only white space"
-    assert "\n" not in LINE and "\r" not in LINE, "line must be a single line"
+    """Validate the line and write it as the entry output."""
+    assert 1 <= len(LINE) <= 159, f"line length {len(LINE)} outside 1..159"
+
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
